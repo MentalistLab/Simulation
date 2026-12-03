@@ -647,8 +647,8 @@ $("zPan").onclick=()=>{panTool=!panTool;$("zPan").classList.toggle("on",panTool)
 $("vTop").onclick=()=>setView("top");$("vSide").onclick=()=>setView("side");
 document.querySelectorAll("#floorGrp button").forEach(b=>b.onclick=()=>setFloor(+b.dataset.f));
 $("slice").oninput=e=>{sy=+e.target.value;$("sliceV").textContent=sy};
-$("save").onclick=()=>{localStorage.setItem("tsb",JSON.stringify({layers:layers.map(l=>Array.from(l)),units:units.map(u=>({team:u.team,type:u.type,f:u.f,x:u.x,y:u.y})),zones,bombs:bombs.map(b=>({f:b.f,x:b.x,y:b.y,t:b.t0??b.t,t0:b.t0??b.t})),beh,mission,kit,env,mines}));addLog(t("saved"))};
-$("load").onclick=()=>{const s=localStorage.getItem("tsb");if(!s)return;const o=JSON.parse(s);o.layers=o.layers.map(l=>Uint8Array.from(l));applySaved(o);snapshot();setMode("build");addLog(t("loaded"))};
+$("save").onclick=()=>{try{localStorage.setItem("tsb",JSON.stringify({layers:layers.map(l=>Array.from(l)),units:units.map(u=>({team:u.team,type:u.type,f:u.f,x:u.x,y:u.y})),zones,bombs:bombs.map(b=>({f:b.f,x:b.x,y:b.y,t:b.t0??b.t,t0:b.t0??b.t})),beh,mission,kit,env,mines}));addLog(t("saved"))}catch(_){}};
+$("load").onclick=()=>{let s=null;try{s=localStorage.getItem("tsb")}catch(_){}if(!s)return;const o=JSON.parse(s);o.layers=o.layers.map(l=>Uint8Array.from(l));applySaved(o);snapshot();setMode("build");addLog(t("loaded"))};
 const PACES=[.1,.25,1,2,4],pace=$("pace");pace.oninput=()=>$("paceV").textContent=PACES[pace.value]+"×";
 const rd=$("readings");$("readBtn").onclick=()=>rd.style.display=rd.style.display==="block"?"none":"block";
 window.addEventListener("resize",resize);
